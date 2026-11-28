@@ -15,7 +15,8 @@
 					"sitetitle",
 					"search",
 					"tagline",
-					"navigation-heading"
+					"navigation-heading",
+					"openemr-wikihome"
 				],
 				"scripts": [
 					"skins.openemr.js"

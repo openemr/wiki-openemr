@@ -2,6 +2,18 @@
 
 @import 'variables.less';
 
+// Home page table of contents: flow the second level into columns
+body.page-Main_Page {
+	.toclevel-1 > ul {
+		column-count: 3;
+		column-gap: 2em;
+	}
+
+	.toclevel-2 {
+		break-inside: avoid;
+	}
+}
+
 #site-navigation {
 	ul {
 		list-style-type: none;

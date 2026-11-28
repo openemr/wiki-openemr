@@ -2,19 +2,6 @@
 
 // @import "variables.less"; (Not used here)
 
-#p-logo {
-	width: 6em;
-
-	// Make the logo smaller because we're dealing with less space here
-	// Note that background-size doesn't necessarily work in older browsers, but whatever
-	a.mw-wiki-logo {
-		margin: 0 0 1em 1em;
-		width: 5em;
-		height: 5em;
-		background-size: contain;
-	}
-}
-
 #p-banner {
 	display: none;
 }
@@ -58,6 +45,22 @@ div.tleft {
 .mw-body-content a > img {
 	height: auto !important; // stylelint-disable-line declaration-no-important
 	max-width: 100% !important; // stylelint-disable-line declaration-no-important
+}
+
+// The search box takes the full width, under the wiki home link
+#p-search {
+	flex-basis: 100%;
+}
+
+.oe-wikibar-home {
+	margin-bottom: 0.5em;
+}
+
+// Wide tables scroll inside themselves instead of stretching the whole page
+.mw-parser-output .wikitable {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
 }
 
 .nomobile {
