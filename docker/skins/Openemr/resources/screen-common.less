@@ -11,20 +11,54 @@
 	padding: 1em;
 }
 
-#p-logo {
-	text-align: center;
-	width: 10em;
-	float: right;
+// Wiki bar: link back to the wiki home page and the search box, right under
+// the site navbar. Search used to sit at the very bottom of every page.
+.oe-wikibar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	margin-bottom: 1em;
+	font-size: 0.875em;
+}
 
-	// Make logo image visible
-	// The class sets the background image from $wgLogo, but we still need to give it a size in order to show up
-	a.mw-wiki-logo {
-		display: block;
-		content: '';
-		width: 10em;
-		height: 10em;
-		background-repeat: no-repeat;
-		background-position: 50% 50%;
+.oe-wikibar-home {
+	margin-right: auto;
+	padding-right: 1em;
+}
+
+#p-search {
+	display: flex;
+	flex: 0 1 22em;
+	margin: 0;
+}
+
+#searchInput,
+#searchButton {
+	padding: 0.25em 0.5em;
+	border: 1px solid @border;
+	font-size: inherit;
+	line-height: 1.5;
+}
+
+#searchInput {
+	flex: 1 1 auto;
+	min-width: 0;
+	border-right: 0;
+	border-radius: @radius 0 0 @radius;
+}
+
+#searchButton {
+	padding-right: 0.75em;
+	padding-left: 0.75em;
+	border-radius: 0 @radius @radius 0;
+	background-color: @surface;
+	color: #212529;
+	cursor: pointer;
+
+	&:hover,
+	&:focus {
+		background-color: #e2e6ea;
 	}
 }
 
@@ -54,6 +88,58 @@ pre {
 	text-align: center;
 }
 
+// Table of contents
+.toc {
+	padding: 0.75em 1em;
+	border-color: @border-subtle;
+	border-radius: @radius;
+}
+
+// The home page has dozens of nested headings, so its full table of contents
+// pushed the real content several screens down. Show only the top two levels
+// there. Deeper sections are still on the page and their #anchors still work.
+body.page-Main_Page {
+	.toc {
+		display: block;
+	}
+
+	.toclevel-3 {
+		display: none;
+	}
+}
+
+// Portal cards for landing pages. Example wikitext:
+//
+//   <div class="oe-portal">
+//   <div class="oe-card">
+//   <div class="oe-card-title">[[OpenEMR Installation Guides|Install]]</div>
+//   Set up OpenEMR on Linux, Windows, Docker or the cloud.
+//   </div>
+//   </div>
+.oe-portal {
+	display: grid;
+	grid-template-columns: repeat( auto-fill, minmax( 15em, 1fr ) );
+	grid-gap: 1em;
+	margin: 1em 0 1.5em;
+}
+
+.oe-card {
+	padding: 1em 1.25em;
+	border: 1px solid @border-subtle;
+	border-radius: @radius;
+	background-color: @surface;
+
+	> :last-child {
+		margin-bottom: 0;
+	}
+}
+
+.oe-card-title {
+	margin-bottom: 0.25em;
+	font-size: 1.15em;
+	font-weight: bold;
+}
+
 // Splatter the menus and tools at the bottom
 .mw-footer,
 #page-tools,
@@ -76,12 +162,35 @@ pre {
 }
 
 #mw-navigation {
-	margin: 1em 0;
+	margin: 2em 0 1em;
+	padding-top: 1em;
+	border-top: 1px solid @border;
+	font-size: 0.875em;
+
+	// "Navigation menu": only useful to screen readers
+	> h2 {
+		.hidden;
+	}
+
+	h3 {
+		margin: 1em 0 0.25em;
+		color: @text-muted;
+		font-size: 0.857em;
+		font-weight: bold;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	.emptyPortlet {
+		display: none;
+	}
 }
 
 // Footer
 .mw-footer {
 	border-top: 1px solid @border;
+	color: @text-muted;
+	font-size: 0.875em;
 
 	// stylelint-disable-next-line no-descending-specificity
 	ul {
@@ -96,7 +205,6 @@ pre {
 
 // hidden stuff
 #page-tools h3,
-#p-search h3,
 #p-personal h3 {
 	.hidden;
 }

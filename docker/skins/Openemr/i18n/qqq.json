@@ -3,5 +3,6 @@
 		"authors": [ "..." ]
 	},
 	"skinname-example": "{{optional}}",
-	"example-desc": "{{desc|what=skin|name=Example|url=https://www.mediawiki.org/wiki/Skin:Example}}"
+	"example-desc": "{{desc|what=skin|name=Example|url=https://www.mediawiki.org/wiki/Skin:Example}}",
+	"openemr-wikihome": "Text of the link back to the wiki's main page, shown beside the search box at the top of every page except the main page itself."
 }
